@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+   Website: ASKÖ-Leichtathletik-Linz-Breitensport
+   Aufbau:  One-Page-Design mit 5 Abschnitten
+            (Hero, Über uns, Training, News, Kontakt)
+   Technik: Reines HTML/CSS/JS – keine Abhängigkeiten,
+            funktioniert direkt im Browser.
+  ============================================================
+-->
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<!-- Sorgt für korrekte Skalierung auf Smartphones/Tablets -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASKÖ-Leichtathletik-Linz-Breitensport | Bewegung. Gesundheit. Freude am Sport.</title>
+<!-- Beschreibung für Suchmaschinen (SEO) -->
+<meta name="description" content="ASKÖ-Leichtathletik-Linz-Breitensport – Leichtathletik für alle Altersgruppen in Linz. Breitensport, Kindergruppe und Leistungsgruppe.">
+<style>
+  /* ==========================================================
+     DESIGN-VARIABLEN
+     Zentrale Farb- und Stildefinitionen. Änderungen hier
+     wirken sich auf die gesamte Seite aus.
+     ========================================================== */
+  :root {
+    --rot: #e50000;          /* ASKÖ-Rot: Hauptakzentfarbe */
+    --rot-dunkel: #b30000;   /* Dunkleres Rot für Hover-Effekte */
+    --dunkel: #14181f;       /* Fast-Schwarz: Header, Footer, Training */
+    --dunkel2: #1e242e;      /* Etwas helleres Dunkelgrau für Karten */
+    --hell: #f6f7f9;         /* Heller Hintergrund für Abschnitte */
+    --grau: #5b6470;         /* Fließtext-Grau */
+    --weiss: #ffffff;
+    --radius: 14px;          /* Einheitliche Ecken-Rundung */
+  }
+
+  /* ---------- Basis-Reset & Grundlayout ---------- */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; } /* Sanftes Scrollen bei Anker-Links */
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--dunkel);
+    background: var(--weiss);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { line-height: 1.2; font-weight: 800; }
+
+  /* Zentrierter Inhaltsbereich mit max. Breite */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 88px 0; }
+
+  /* Kleine rote Überschrift über jedem Abschnittstitel */
+  .section-tag {
+    display: inline-block;
+    color: var(--rot);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .85rem;
+    margin-bottom: 10px;
+  }
+  /* clamp() = responsive Schriftgröße (min, bevorzugt, max) */
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 18px; }
+
+  /* ==========================================================
+     NAVIGATION
+     Fixierte Leiste am oberen Rand, leicht transparent
+     mit Weichzeichner-Effekt (backdrop-filter).
+     ========================================================== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(20, 24, 31, .92);
+    backdrop-filter: blur(8px);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  }
+  /* Vereinslogo/-name links in der Leiste */
+  .logo {
+    color: var(--weiss); font-weight: 800; text-decoration: none;
+    font-size: 1.05rem; letter-spacing: .5px; display: flex; align-items: center; gap: 10px;
+  }
+  .logo .badge {
+    background: var(--rot); color: var(--weiss);
+    padding: 3px 8px; border-radius: 6px; font-size: .8rem;
+  }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a {
+    color: #cfd5dd; text-decoration: none; font-weight: 600; font-size: .95rem;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--weiss); }
+
+  /* Burger-Menü-Button: nur auf Mobilgeräten sichtbar (siehe Media Query) */
+  .burger {
+    display: none; background: none; border: none; cursor: pointer;
+    flex-direction: column; gap: 5px; padding: 6px;
+  }
+  .burger span { width: 24px; height: 3px; background: var(--weiss); border-radius: 2px; }
+
+  /* ==========================================================
+     HERO (Startbereich)
+     Bildschirmfüllender Einstieg mit Schrägstreifen-Muster,
+     rotem Farbverlauf und Kennzahlen.
+     ========================================================== */
+  .hero {
+    min-height: 100vh;               /* Füllt die ganze Bildschirmhöhe */
+    display: flex; align-items: center;
+    /* Zwei Ebenen: roter Verlauf über dunklem Streifenmuster */
+    background:
+      linear-gradient(120deg, rgba(20,24,31,.95) 40%, rgba(229,0,0,.55)),
+      repeating-linear-gradient(105deg, var(--dunkel2) 0 90px, var(--dunkel) 90px 180px);
+    color: var(--weiss);
+    padding: 120px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Dekorativer Ring rechts unten (rein optisch) */
+  .hero::after {
+    content: "";
+    position: absolute; right: -120px; bottom: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    border: 60px solid rgba(229,0,0,.25);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 span { color: var(--rot); } /* Hebt die letzte Zeile rot hervor */
+  .hero p { max-width: 560px; font-size: 1.15rem; color: #d8dde4; margin-bottom: 32px; }
+
+  /* ---------- Buttons (im Hero und Formular verwendet) ---------- */
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    padding: 14px 30px; border-radius: 999px; /* 999px = Pillenform */
+    transition: transform .15s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); } /* Leichtes Anheben beim Hover */
+  .btn-rot { background: var(--rot); color: var(--weiss); }
+  .btn-rot:hover { background: var(--rot-dunkel); }
+  .btn-ghost { border: 2px solid var(--weiss); color: var(--weiss); margin-left: 12px; }
+
+  /* Kennzahlen-Zeile unter den Buttons */
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
+  .hero-stats div strong { display: block; font-size: 1.9rem; color: var(--rot); }
+  .hero-stats div small { color: #aeb6c0; font-weight: 600; }
+
+  /* ==========================================================
+     ÜBER UNS
+     Zweispaltiges Layout: Text links, Info-Karten rechts.
+     ========================================================== */
+  .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .about-cards { display: grid; gap: 16px; }
+  .card {
+    background: var(--hell); border-radius: var(--radius);
+    padding: 22px 24px; border-left: 5px solid var(--rot); /* Roter Seitenbalken */
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--grau); font-size: .95rem; }
+
+  /* ==========================================================
+     TRAINING
+     Dunkler Abschnitt mit drei Trainingsgruppen-Karten.
+     ========================================================== */
+  .training { background: var(--dunkel); color: var(--weiss); }
+  .training .section-title { color: var(--weiss); }
+  .train-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .train-card {
+    background: var(--dunkel2); border-radius: var(--radius); padding: 28px 24px;
+    border-top: 4px solid var(--rot); transition: transform .2s;
+  }
+  .train-card:hover { transform: translateY(-6px); } /* Karte hebt sich beim Hover */
+  .train-card .icon { font-size: 2rem; margin-bottom: 12px; }
+  .train-card h3 { margin-bottom: 10px; }
+  .train-card p { color: #b8bfc9; font-size: .95rem; margin-bottom: 14px; }
+
+  /* Badge für Trainingszeiten (aktuell Platzhalter "auf Anfrage") */
+  .zeit {
+    display: inline-block; background: rgba(229,0,0,.15); color: #ff8080;
+    font-weight: 700; font-size: .85rem; padding: 5px 12px; border-radius: 8px;
+  }
+  .ort-hinweis { margin-top: 30px; color: #aeb6c0; font-size: .95rem; }
+  .ort-hinweis strong { color: var(--weiss); }
+
+  /* ==========================================================
+     NEWS
+     Drei Karten mit rotem Kopfbalken auf hellem Hintergrund.
+     ========================================================== */
+  .news { background: var(--hell); }
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+  .news-card {
+    background: var(--weiss); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,.06); /* Dezenter Schatten */
+  }
+  .news-card .kopf {
+    height: 8px; background: linear-gradient(90deg, var(--rot), var(--rot-dunkel));
+  }
+  .news-card .inhalt { padding: 24px; }
+  .news-card time { color: var(--rot); font-weight: 700; font-size: .85rem; text-transform: uppercase; }
+  .news-card h3 { margin: 8px 0 10px; font-size: 1.1rem; }
+  .news-card p { color: var(--grau); font-size: .95rem; }
+
+  /* ==========================================================
+     KONTAKT
+     Zweispaltig: Kontaktdaten links, Formular rechts.
+     ========================================================== */
+  .kontakt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
+  .kontakt-info div { margin-bottom: 22px; }
+  .kontakt-info h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--rot); margin-bottom: 4px; }
+  .kontakt-info p, .kontakt-info a { color: var(--dunkel); font-size: 1.05rem; text-decoration: none; }
+  .kontakt-info a:hover { color: var(--rot); }
+
+  /* ---------- Formular-Elemente ---------- */
+  form { display: grid; gap: 14px; }
+  input, textarea {
+    font: inherit; padding: 13px 16px; border: 2px solid #e2e5ea;
+    border-radius: 10px; width: 100%; background: var(--hell);
+  }
+  /* Roter Rahmen, wenn ein Feld aktiv ist */
+  input:focus, textarea:focus { outline: none; border-color: var(--rot); background: var(--weiss); }
+  form button {
+    font: inherit; font-weight: 700; color: var(--weiss); background: var(--rot);
+    border: none; padding: 14px; border-radius: 999px; cursor: pointer; transition: background .2s;
+  }
+  form button:hover { background: var(--rot-dunkel); }
+  .form-hinweis { font-size: .85rem; color: var(--grau); }
+
+  /* ==========================================================
+     FOOTER
+     ========================================================== */
+  footer { background: var(--dunkel); color: #aeb6c0; padding: 36px 0; font-size: .9rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: #d8dde4; text-decoration: none; }
+  footer a:hover { color: var(--weiss); }
+
+  /* ==========================================================
+     RESPONSIVE DESIGN (Bildschirme unter 860px Breite)
+     - Alle Raster werden einspaltig
+     - Navigation wird zum ausklappbaren Burger-Menü
+     ========================================================== */
+  @media (max-width: 860px) {
+    .about-grid, .kontakt-grid { grid-template-columns: 1fr; }
+    .train-grid, .news-grid { grid-template-columns: 1fr; }
+
+    /* Menüliste standardmäßig versteckt, per Burger-Klick eingeblendet */
+    nav ul {
+      display: none; position: absolute; top: 64px; left: 0; right: 0;
+      background: var(--dunkel); flex-direction: column; padding: 20px 24px; gap: 16px;
+    }
+    nav ul.offen { display: flex; } /* Klasse wird per JS getoggelt */
+    .burger { display: flex; }
+    .btn-ghost { margin-left: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     Fixierte Leiste mit Logo und Anker-Links zu den Abschnitten.
+     Auf Mobilgeräten öffnet der Burger-Button das Menü.
+     ============================================================ -->
+<header>
+  <div class="nav">
+    <a class="logo" href="#start"><span class="badge">ASKÖ</span> LA Linz Breitensport</a>
+    <nav>
+      <!-- Burger-Button: schaltet die Klasse "offen" auf der Menüliste um -->
+      <button class="burger" aria-label="Menü öffnen" onclick="document.querySelector('nav ul').classList.toggle('offen')">
+        <span></span><span></span><span></span>
+      </button>
+      <ul>
+        <li><a href="#ueber-uns">Über uns</a></li>
+        <li><a href="#training">Training</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO – Startbereich
+     Vereinsmotto, kurze Vorstellung, zwei Call-to-Action-Buttons
+     und drei Kennzahlen.
+     ============================================================ -->
+<section class="hero" id="start">
+  <div class="container">
+    <h1>Bewegung.<br>Gesundheit.<br><span>Freude am Sport.</span></h1>
+    <p>Wir sind der ASKÖ-Leichtathletik-Linz-Breitensport – ein wachsender Leichtathletikverein
+       für alle Altersgruppen. Vom ersten Lauftraining bis zur Leistungsgruppe: Bei uns ist jede:r willkommen.</p>
+    <a class="btn btn-rot" href="#kontakt">Jetzt mitmachen</a>
+    <a class="btn btn-ghost" href="#training">Trainingszeiten</a>
+    <div class="hero-stats">
+      <div><strong>Alle</strong><small>Altersgruppen</small></div>
+      <div><strong>Linz</strong><small>Reuchlinstraße 73a</small></div>
+      <div><strong>ASKÖ</strong><small>Dachverband</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ÜBER UNS
+     Vereinsbeschreibung (links) + drei Info-Karten (rechts):
+     Breitensport, Kindergruppe, Leistungsgruppe.
+     ============================================================ -->
+<section id="ueber-uns">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-tag">Über uns</span>
+        <h2 class="section-title">Leichtathletik für alle</h2>
+        <p style="color:var(--grau); margin-bottom:16px;">
+          Unser Leichtathletikverein ist im Breitensport aktiv und setzt auf Bewegung, Gesundheit
+          und Freude am Sport für alle Altersgruppen. Ob Laufen, Springen oder Werfen – bei uns
+          zählt der Spaß an der Bewegung genauso wie die persönliche Entwicklung.
+        </p>
+        <p style="color:var(--grau);">
+          Gleichzeitig arbeiten wir am Aufbau einer Kindergruppe sowie einer Leistungsgruppe,
+          um sowohl Einsteiger:innen als auch ambitionierte Sportler:innen bestmöglich zu fördern.
+        </p>
+      </div>
+      <div class="about-cards">
+        <div class="card">
+          <h3>🏃 Breitensport</h3>
+          <p>Regelmäßiges Training für Gesundheit, Fitness und Gemeinschaft – ohne Leistungsdruck.</p>
+        </div>
+        <div class="card">
+          <h3>🧒 Kindergruppe im Aufbau</h3>
+          <p>Spielerische Leichtathletik für die Jüngsten: Laufen, Springen, Werfen mit Spaß.</p>
+        </div>
+        <div class="card">
+          <h3>🏅 Leistungsgruppe im Aufbau</h3>
+          <p>Gezielte Förderung für ambitionierte Sportler:innen mit Wettkampfzielen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TRAINING & TERMINE
+     Drei Karten für die Trainingsgruppen.
+     HINWEIS: Trainingszeiten sind aktuell Platzhalter
+     ("Termine auf Anfrage") – im <span class="zeit"> eintragen.
+     ============================================================ -->
+<section class="training" id="training">
+  <div class="container">
+    <span class="section-tag">Training &amp; Termine</span>
+    <h2 class="section-title">Unsere Trainingsgruppen</h2>
+    <div class="train-grid">
+      <div class="train-card">
+        <div class="icon">🧒</div>
+        <h3>Kinder</h3>
+        <p>Spielerisches Leichtathletik-Training: Koordination, Schnelligkeit und jede Menge Spaß.</p>
+        <span class="zeit">Termine auf Anfrage</span>
+      </div>
+      <div class="train-card">
+        <div class="icon">🏃</div>
+        <h3>Breitensport</h3>
+        <p>Lauf- und Fitnesstraining für Jugendliche und Erwachsene jeder Leistungsstufe.</p>
+        <span class="zeit">Termine auf Anfrage</span>
+      </div>
+      <div class="train-card">
+        <div class="icon">🏅</div>
+        <h3>Leistungsgruppe</h3>
+        <p>Strukturiertes Training für alle, die bei Wettkämpfen durchstarten wollen.</p>
+        <span class="zeit">Termine auf Anfrage</span>
+      </div>
+    </div>
+    <p class="ort-hinweis">
+      📍 Trainingsort: <strong>Reuchlinstraße 73a, 4020 Linz</strong> ·
+      Aktuelle Trainingszeiten erfährst du direkt bei uns – einfach <a href="#kontakt" style="color:#ff8080;">Kontakt aufnehmen</a>!
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWS & EVENTS
+     Drei Beispiel-Meldungen. Neue News: einfach einen
+     <article class="news-card">-Block kopieren und anpassen.
+     ============================================================ -->
+<section class="news" id="news">
+  <div class="container">
+    <span class="section-tag">Aktuelles</span>
+    <h2 class="section-title">News &amp; Events</h2>
+    <div class="news-grid">
+      <article class="news-card">
+        <div class="kopf"></div> <!-- Roter Deko-Balken oben -->
+        <div class="inhalt">
+          <time>Demnächst</time>
+          <h3>Kindergruppe startet</h3>
+          <p>Wir bauen unsere Kindergruppe auf! Schnuppertraining für alle Kinder, die Leichtathletik ausprobieren möchten.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="kopf"></div>
+        <div class="inhalt">
+          <time>Laufend</time>
+          <h3>Mitglieder willkommen</h3>
+          <p>Unser Verein wächst – neue Sportler:innen jeder Altersgruppe sind herzlich willkommen.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="kopf"></div>
+        <div class="inhalt">
+          <time>Mithelfen</time>
+          <h3>Trainer:innen gesucht</h3>
+          <p>Du willst beim Aufbau der Kinder- oder Leistungsgruppe mitwirken? Wir freuen uns über engagierte Unterstützung!</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KONTAKT & MITGLIEDSCHAFT
+     Links: Vereinsdaten | Rechts: Kontaktformular.
+     Das Formular nutzt "mailto:" – es öffnet das E-Mail-Programm
+     des Besuchers (kein Server nötig).
+     ============================================================ -->
+<section id="kontakt">
+  <div class="container">
+    <span class="section-tag">Kontakt &amp; Mitgliedschaft</span>
+    <h2 class="section-title">Werde Teil des Vereins</h2>
+    <div class="kontakt-grid">
+      <div class="kontakt-info">
+        <div>
+          <h3>Adresse</h3>
+          <p>Reuchlinstraße 73a<br>4020 Linz</p>
+        </div>
+        <div>
+          <h3>Ansprechperson</h3>
+          <p>Wolfgang Waldl</p>
+        </div>
+        <div>
+          <h3>Telefon</h3>
+          <p><a href="tel:+4369912728391">+43 699 12 72 839 1</a></p>
+        </div>
+        <div>
+          <h3>E-Mail</h3>
+          <p><a href="mailto:la-linz-breitensport@gmx.at">la-linz-breitensport@gmx.at</a></p>
+        </div>
+        <div>
+          <h3>Dachverband</h3>
+          <p>ASKÖ</p>
+        </div>
+      </div>
+      <form action="mailto:la-linz-breitensport@gmx.at" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Dein Name" required>
+        <input type="email" name="email" placeholder="Deine E-Mail-Adresse" required>
+        <textarea name="nachricht" rows="5" placeholder="Deine Nachricht (z. B. Interesse an Mitgliedschaft oder Schnuppertraining)" required></textarea>
+        <button type="submit">Nachricht senden</button>
+        <p class="form-hinweis">Das Formular öffnet dein E-Mail-Programm. Alternativ erreichst du uns direkt per Telefon oder E-Mail.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     Copyright (Jahr wird per JS automatisch aktualisiert)
+     und "Nach oben"-Link.
+     ============================================================ -->
+<footer>
+  <div class="container">
+    <span>© <span id="jahr"></span> ASKÖ-Leichtathletik-Linz-Breitensport</span>
+    <span><a href="#start">Nach oben ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  // Aktuelles Jahr automatisch in den Footer einsetzen
+  document.getElementById('jahr').textContent = new Date().getFullYear();
+
+  // Mobiles Menü nach Klick auf einen Link automatisch schließen
+  document.querySelectorAll('nav ul a').forEach(a =>
+    a.addEventListener('click', () => document.querySelector('nav ul').classList.remove('offen'))
+  );
+</script>
+
+</body>
+</html>
